@@ -47,6 +47,8 @@ IABD_SistemasBigData_Evaluacion_Musical/
 └── screenshots/
     ├── docker_ps.png
     ├── grafana_connection.png
+    ├── validacion_count.png
+    ├── validacion_generos.png
     ├── panel1_rock_vs_soul_70s.png
     ├── panel2_fidelizacion_blues_rnb.png
     ├── panel3_distribucion_salsa.png
@@ -151,6 +153,10 @@ docker exec -it iabd_postgres psql -U iabd_user -d musica_historica \
 docker exec -it iabd_postgres psql -U iabd_user -d musica_historica \
   -c "SELECT DISTINCT genero FROM historico_ventas ORDER BY genero;"
 ```
+
+![Validación — Total de registros cargados](screenshots/validacion_count.png)
+
+![Validación — Géneros estandarizados](screenshots/validacion_generos.png)
 
 ---
 
