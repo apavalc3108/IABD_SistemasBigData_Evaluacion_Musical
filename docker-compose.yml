@@ -1,0 +1,73 @@
+version: '3.8'
+
+# ============================================================
+#  IABD - Sistemas de Big Data | Evaluación Musical
+#  Alumno: Adrián Bienvenido Pavón
+#  Stack: PostgreSQL 15 + Grafana 10
+# ============================================================
+
+services:
+
+  # ----------------------------------------------------------
+  # BASE DE DATOS: PostgreSQL 15
+  # Como se pide en la actividad, se ha optado por PostgreSQL 15 en su versión Alpine 
+  # para una imagen ligera y eficiente.
+  # ----------------------------------------------------------
+  postgres:
+    image: postgres:15-alpine
+    container_name: iabd_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: musica_historica
+      POSTGRES_USER: iabd_user
+      POSTGRES_PASSWORD: iabd_pass_2026
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - iabd_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iabd_user -d musica_historica"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ----------------------------------------------------------
+  # HERRAMIENTA BI: Grafana 10
+  # He usado grafana por que ya lo habia usado antes para ptra actividad y me resulto 
+  # sencillo de configurar, ademas de que es una herramienta muy potente para visualización de datos. 
+  # ----------------------------------------------------------
+  grafana:
+    image: grafana/grafana:10.4.2
+    container_name: iabd_grafana
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin123
+    volumes:
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    networks:
+      - iabd_network
+
+# ----------------------------------------------------------
+# REDES INTERNAS
+# ----------------------------------------------------------
+networks:
+  iabd_network:
+    driver: bridge
+    name: iabd_network
+
+# ----------------------------------------------------------
+# VOLÚMENES PERSISTENTES
+# ----------------------------------------------------------
+volumes:
+  postgres_data:
+    name: iabd_postgres_data
+  grafana_data:
+    name: iabd_grafana_data
