@@ -45,6 +45,8 @@ IABD_SistemasBigData_Evaluacion_Musical/
 ├── requirements.txt
 ├── README.md
 └── screenshots/
+    ├── docker_ps.png
+    ├── grafana_connection.png
     ├── panel1_rock_vs_soul_70s.png
     ├── panel2_fidelizacion_blues_rnb.png
     ├── panel3_distribucion_salsa.png
@@ -89,6 +91,8 @@ NAME             STATUS
 iabd_postgres    Up (healthy)
 iabd_grafana     Up
 ```
+
+![Contenedores activos — docker compose ps](screenshots/docker_ps.png)
 
 ---
 
@@ -176,6 +180,8 @@ Navegar a **Connections → Data sources → Add data source → PostgreSQL** y 
 > El host es `postgres` (nombre del contenedor en la red Docker interna `iabd_network`), no `localhost`.
 
 Pulsar **Save & test** — debe aparecer **Database Connection OK**.
+
+![Grafana — Database Connection OK](screenshots/grafana_connection.png)
 
 ---
 
